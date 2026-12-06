@@ -111,6 +111,7 @@
                     <a href="#dining" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Restaurant</a>
                     <a href="#wellness" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Pool &amp; Gym</a>
                     <a href="#experiences" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Accra Guide</a>
+                    <a href="#reservations" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Reservations</a>
                     <a href="#contact" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Contact</a>
                 </nav>
 
@@ -133,14 +134,18 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden md:hidden bg-navyDeep border-t border-mutedGold/25 px-6 py-6 space-y-3">
-                    <button onclick="closeMobileMenu(); openBookingModal('Executive Deluxe Suite', 925)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
-                        Reserve Your Stay
-                    </button>
-                    <button onclick="closeMobileMenu(); openMyBookingsModal()" class="w-full py-2.5 bg-navyClassic text-goldSoft border border-mutedGold/50 font-medium text-xs tracking-[0.16em] uppercase">
-                        View Logged Bookings (<span id="mobile-bookings-count-badge">0</span>)
-                    </button>
-                </div>
-            </div>
+            <a href="#suites" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Rooms &amp; Suites</a>
+            <a href="#dining" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Restaurant</a>
+            <a href="#wellness" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Pool &amp; Gym</a>
+            <a href="#experiences" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Accra Guide</a>
+            <a href="#reservations" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Reservations</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block py-2 text-xs uppercase tracking-[0.18em] text-ivory/90 hover:text-goldSoft">Contact</a>
+            <button onclick="closeMobileMenu(); openBookingModal('Executive Deluxe Suite', 925)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
+                Reserve Your Stay
+            </button>
+            <button onclick="closeMobileMenu(); openMyBookingsModal()" class="w-full py-2.5 bg-navyClassic text-goldSoft border border-mutedGold/50 font-medium text-xs tracking-[0.16em] uppercase">
+                View Logged Bookings (<span id="mobile-bookings-count-badge">0</span>)
+            </button>
         </div>
     </header>
 
@@ -561,6 +566,73 @@
         </div>
     </section>
 
+    <!-- ==================== 6B. DIRECT EMAIL RESERVATION FORM (FORMSPREE) ==================== -->
+    <section id="reservations" class="py-24 lg:py-28 bg-parchment text-inkDark border-b border-stoneBorder">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-ivory border border-stoneBorder p-6 sm:p-10">
+                <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Email Booking Desk</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-3">Send a Reservation Inquiry</h2>
+                <p class="text-sm text-inkMuted leading-relaxed mb-8">
+                    Prefer an email confirmation straight to our reservations inbox? Complete the form below with your room selection in GH₵ and preferred dates.
+                </p>
+
+                <form action="https://formspree.io/f/xyejypor" method="POST" class="space-y-4">
+                    <!-- Optional: Custom email subject line -->
+                    <input type="hidden" name="_subject" value="New Room Reservation Request - Hunters Royal Hotel" />
+
+                    <div>
+                        <label for="guest-name" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Full Name</label>
+                        <input type="text" id="guest-name" name="Guest Name" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-email" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Email Address</label>
+                            <input type="email" id="guest-email" name="email" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep" />
+                        </div>
+
+                        <div>
+                            <label for="guest-phone" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Phone / WhatsApp Number</label>
+                            <input type="tel" id="guest-phone" name="Phone Number" placeholder="+233..." required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="room-type" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Room Type (Rates in GH₵)</label>
+                        <select id="room-type" name="Room Type" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                            <option value="Standard Room (GH₵ 680/night)">Standard Room — GH₵ 680/night</option>
+                            <option value="Executive Room (GH₵ 925/night)">Executive Room — GH₵ 925/night</option>
+                            <option value="Royal Suite (GH₵ 1,180/night)">Royal Suite — GH₵ 1,180/night</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="check-in" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Check-in Date</label>
+                            <input type="date" id="check-in" name="Check-In Date" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep" />
+                        </div>
+
+                        <div>
+                            <label for="check-out" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Check-out Date</label>
+                            <input type="date" id="check-out" name="Check-Out Date" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="notes" class="block text-xs uppercase tracking-[0.16em] font-semibold text-navyDeep mb-1.5">Special Requests</label>
+                        <textarea id="notes" name="Special Requests" rows="3" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep"></textarea>
+                    </div>
+
+                    <button type="submit" class="px-7 py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                        Request Reservation
+                    </button>
+
+                    <p id="form-status" style="display: none;" class="mt-4 text-sm font-medium text-navyDeep bg-parchment border border-stoneBorder px-4 py-3"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== 7. FOOTER & NEWSLETTER ==================== -->
     <footer id="contact" class="bg-navyDeep text-ivory pt-20 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -601,6 +673,7 @@
                     <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Reservations</h4>
                     <ul class="space-y-2.5 text-xs sm:text-sm text-inkLightMuted">
                         <li><button onclick="openBookingModal('Executive Deluxe Suite', 925)" class="hover:text-ivory transition-colors">Book a Room or Suite</button></li>
+                        <li><a href="#reservations" class="hover:text-ivory transition-colors">Email Reservation Form</a></li>
                         <li><button onclick="openTableModal()" class="hover:text-ivory transition-colors">Reserve Restaurant Table</button></li>
                         <li><a href="#faq-accordion" class="hover:text-ivory transition-colors">Check-In &amp; Location Info</a></li>
                         <li><a href="https://www.huntersroyalhotel.com" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">huntersroyalhotel.com</a></li>
@@ -1345,86 +1418,6 @@
         }
 
         /**
-         * Processes live payment details, records the reservation in the ledger, and dispatches to WhatsApp.
-         */
-        function confirmSuiteReservation(event) {
-            event.preventDefault();
-            const submitBtn = document.getElementById('confirm-booking-btn');
-            const guestName = document.getElementById('res-guest-name')?.value.trim() || 'Guest';
-            const guestContact = document.getElementById('res-guest-email')?.value.trim() || 'Not provided';
-            const suiteTitle = document.getElementById('modal-suite-title')?.textContent || 'Room';
-            const checkin = document.getElementById('modal-checkin')?.value || 'Flexible';
-            const checkout = document.getElementById('modal-checkout')?.value || 'Flexible';
-            const nights = document.getElementById('modal-nights-count')?.textContent || '2';
-            const totalText = document.getElementById('modal-total-price')?.textContent || '0';
-            const dueNowText = document.getElementById('modal-due-now')?.textContent || totalText;
-            const plan = document.getElementById('res-settlement-plan')?.value || 'full';
-            const paymentMethod = getSelectedPaymentMethod();
-            const momoNum = document.getElementById('res-momo-number')?.value.trim();
-            const cardNum = document.getElementById('res-card-number')?.value.trim();
-            const notes = document.getElementById('res-notes')?.value.trim();
-
-            const paymentDetail = paymentMethod.includes('Card')
-                ? (cardNum ? `Card/Ref ending ${cardNum.slice(-4)}` : 'Card / Transfer pending verification')
-                : (momoNum ? `MoMo: ${momoNum}` : 'MoMo prompt requested');
-
-            const bookingRef = generateBookingReference('HRH-STAY');
-            const paymentStatus = plan === 'deposit' ? '50% Deposit Authorized' : 'Full Stay Authorized';
-
-            const record = {
-                ref: bookingRef,
-                createdAt: new Date().toLocaleString('en-GH', { dateStyle: 'medium', timeStyle: 'short' }),
-                guestName,
-                guestContact,
-                suiteTitle,
-                checkin,
-                checkout,
-                nights,
-                totalStay: `GH₵${totalText}`,
-                amountPaidOrDue: `GH₵${dueNowText}`,
-                paymentMethod,
-                paymentDetail,
-                paymentStatus,
-                notes: notes || ''
-            };
-
-            liveBookings.unshift(record);
-            saveLiveBookings();
-
-            const whatsappLines = [
-                'Hello Hunters Royal Hotel (East Legon), I have completed a live reservation checkout:',
-                '',
-                `*Booking Ref:* ${bookingRef}`,
-                `*Guest Name:* ${guestName}`,
-                `*Contact:* ${guestContact}`,
-                `*Room / Suite:* ${suiteTitle}`,
-                `*Check-In:* ${checkin}`,
-                `*Check-Out:* ${checkout} (${nights} nights)`,
-                `*Total Stay:* GH₵${totalText}${hasPromoDiscount ? ' (ROYAL15 applied)' : ''}`,
-                `*Payment (${paymentStatus}):* GH₵${dueNowText} via ${paymentMethod} (${paymentDetail})`,
-                notes ? `*Notes / Pickup:* ${notes}` : ''
-            ].filter(Boolean).join('\n');
-
-            if (submitBtn) {
-                submitBtn.textContent = 'Payment Authorized — Opening WhatsApp...';
-                submitBtn.disabled = true;
-            }
-
-            setTimeout(() => {
-                if (submitBtn) {
-                    submitBtn.textContent = 'Process GH₵ Payment & Confirm Reservation';
-                    submitBtn.disabled = false;
-                }
-                closeModal('booking-modal');
-                sendToHotelWhatsApp(whatsappLines);
-                showToast(
-                    `Confirmed • ${bookingRef}`,
-                    `Medaase, ${guestName}. ${paymentStatus} of GH₵${dueNowText} via ${paymentMethod} logged. Sending receipt to +233 54 320 5890.`
-                );
-            }, 350);
-        }
-
-        /**
          * Opens the Live Reservations & Payments ledger modal and renders all stored bookings.
          */
         function openMyBookingsModal() {
@@ -1506,6 +1499,29 @@
                 tableDate.value = today.toISOString().split('T')[0];
             }
             openModal('table-modal');
+        }
+
+        /**
+         * Confirms a dining table booking and dispatches details to WhatsApp.
+         */
+        function confirmTableReservation(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('table-guest-name')?.value.trim() || 'Guest';
+            const dateVal = document.getElementById('table-date')?.value || 'Flexible';
+            const timeVal = document.getElementById('table-time')?.value || '';
+            const partyVal = document.getElementById('table-party')?.value || '';
+
+            const text = [
+                'Hello Hunters Royal Restaurant & Bar (East Legon), I would like to reserve a dining table:',
+                `*Guest Name:* ${guestName}`,
+                `*Date:* ${dateVal}`,
+                `*Seating Time:* ${timeVal}`,
+                `*Party & Seating:* ${partyVal}`
+            ].join('\n');
+
+            closeModal('table-modal');
+            sendToHotelWhatsApp(text);
+            showToast('Table Request Prepared', `Redirecting to WhatsApp for ${guestName} (${partyVal}).`);
         }
 
         /**
@@ -1773,6 +1789,37 @@
         function hideToast() {
             const toast = document.getElementById('luxury-toast');
             if (toast) toast.classList.add('hidden');
+        }
+
+        /**
+         * Formspree inline fetch handler for #reservations form
+         */
+        const formspreeForm = document.querySelector('form[action*="formspree.io"]');
+        const formStatus = document.getElementById('form-status');
+
+        if (formspreeForm && formStatus) {
+            formspreeForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                formStatus.style.display = 'block';
+                formStatus.textContent = 'Sending reservation request...';
+
+                try {
+                    const response = await fetch(formspreeForm.action, {
+                        method: 'POST',
+                        body: new FormData(formspreeForm),
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (response.ok) {
+                        formStatus.textContent = 'Thank you! Your reservation request has been sent. We will confirm shortly.';
+                        formspreeForm.reset();
+                    } else {
+                        formStatus.textContent = 'Something went wrong. Please try again or call the front desk.';
+                    }
+                } catch (err) {
+                    formStatus.textContent = 'Something went wrong. Please try again or call the front desk.';
+                }
+            });
         }
 
         /**
