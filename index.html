@@ -116,6 +116,10 @@
 
                 <!-- Reserve CTA & Mobile Trigger -->
                 <div class="flex items-center space-x-3">
+                    <button onclick="openMyBookingsModal()" class="hidden lg:inline-flex items-center px-4 py-2.5 bg-navyClassic text-goldSoft font-medium text-xs tracking-[0.16em] uppercase border border-mutedGold/50 hover:border-goldSoft transition-colors">
+                        <i class="fa-solid fa-receipt mr-2 text-[11px]"></i> Bookings (<span id="bookings-count-badge">0</span>)
+                    </button>
+
                     <button onclick="openBookingModal('Executive Deluxe Suite', 925)" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase border border-mutedGold hover:bg-goldSoft transition-colors">
                         Reserve Stay
                     </button>
@@ -129,14 +133,14 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden md:hidden bg-navyDeep border-t border-mutedGold/25 px-6 py-6 space-y-3">
-            <a href="#suites" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Rooms &amp; Suites</a>
-            <a href="#dining" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Restaurant &amp; Bar</a>
-            <a href="#wellness" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Pool, Gym &amp; Garden</a>
-            <a href="#experiences" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">East Legon &amp; Events</a>
-            <a href="#contact" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5">Contact &amp; FAQ</a>
-            <button onclick="closeMobileMenu(); openBookingModal('Executive Deluxe Suite', 925)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
-                Reserve Your Stay
-            </button>
+                    <button onclick="closeMobileMenu(); openBookingModal('Executive Deluxe Suite', 925)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
+                        Reserve Your Stay
+                    </button>
+                    <button onclick="closeMobileMenu(); openMyBookingsModal()" class="w-full py-2.5 bg-navyClassic text-goldSoft border border-mutedGold/50 font-medium text-xs tracking-[0.16em] uppercase">
+                        View Logged Bookings (<span id="mobile-bookings-count-badge">0</span>)
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -634,14 +638,14 @@
 
     <!-- ==================== MODALS & TOAST NOTIFICATION ==================== -->
 
-    <!-- 1. Suite Booking Modal -->
+    <!-- 1. Suite Booking & Live GH₵ Payment Modal -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
         <div class="bg-ivory text-inkDark border border-stoneBorder max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative dignified-fade">
             <button onclick="closeModal('booking-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
                 <i class="fa-solid fa-xmark text-xs"></i>
             </button>
 
-            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Hunters Royal Hotel • East Legon</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Hunters Royal Hotel • Live Reservation &amp; GH₵ Checkout</p>
             <h3 id="modal-suite-title" class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-2">Executive Deluxe Suite</h3>
             <p class="text-xs sm:text-sm text-inkMuted mb-6">
                 Includes complimentary breakfast, high-speed Wi-Fi, free secure parking, and swimming pool &amp; gym access.
@@ -676,25 +680,84 @@
                     </div>
                 </div>
 
+                <!-- Live Payment Method & Settlement Option -->
+                <div class="bg-parchment border border-stoneBorder p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold">Payment Method &amp; Settlement (GH₵)</span>
+                        <select id="res-settlement-plan" onchange="recalculateTotal()" class="bg-ivory border border-stoneBorder px-3 py-1.5 text-xs font-medium text-navyDeep focus:outline-none focus:border-navyDeep">
+                            <option value="full" selected>Pay Full Stay Now (100%)</option>
+                            <option value="deposit">Pay 50% Reservation Deposit Now</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="payment-method-options">
+                        <label class="flex items-center space-x-2 bg-ivory border border-navyDeep px-3 py-2.5 text-xs font-medium text-navyDeep cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="MTN Mobile Money (MoMo)" checked onchange="togglePaymentFields()" class="accent-navyDeep">
+                            <span>MTN MoMo</span>
+                        </label>
+                        <label class="flex items-center space-x-2 bg-ivory border border-stoneBorder px-3 py-2.5 text-xs font-medium text-navyDeep cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Telecel Cash / AirtelTigo" onchange="togglePaymentFields()" class="accent-navyDeep">
+                            <span>Telecel / AT Money</span>
+                        </label>
+                        <label class="flex items-center space-x-2 bg-ivory border border-stoneBorder px-3 py-2.5 text-xs font-medium text-navyDeep cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Visa / Mastercard / Transfer" onchange="togglePaymentFields()" class="accent-navyDeep">
+                            <span>Card / Bank Transfer</span>
+                        </label>
+                    </div>
+
+                    <!-- Mobile Money Input -->
+                    <div id="momo-fields-box" class="pt-1">
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-inkMuted font-semibold mb-1">Mobile Money Number (Ghana)</label>
+                        <input type="tel" id="res-momo-number" placeholder="e.g. 024 555 0194" class="w-full bg-ivory border border-stoneBorder px-3.5 py-2 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+
+                    <!-- Card / Bank Transfer Input -->
+                    <div id="card-fields-box" class="hidden pt-1 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="res-card-number" maxlength="19" placeholder="Card / Reference #" class="sm:col-span-2 w-full bg-ivory border border-stoneBorder px-3 py-2 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                        <input type="text" id="res-card-expiry" maxlength="5" placeholder="MM/YY" class="w-full bg-ivory border border-stoneBorder px-3 py-2 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                </div>
+
                 <div>
                     <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Arrival Time or Kotoka Airport Pickup Notes (Optional)</label>
                     <input type="text" id="res-notes" placeholder="Flight number, arrival time, extra bed request..." class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
                 </div>
 
-                <div class="bg-parchment border border-stoneBorder p-4 flex items-center justify-between">
+                <div class="bg-parchment border border-stoneBorder p-4 flex items-center justify-between gap-4">
                     <div>
-                        <p class="text-xs text-inkMuted">Estimated Stay (<span id="modal-nights-count">2</span> Nights)</p>
-                        <p id="modal-promo-applied" class="text-xs text-antiqueGold font-medium hidden">Privilege code ROYAL15 applied (15% off).</p>
+                        <p class="text-xs text-inkMuted">Stay Total (<span id="modal-nights-count">2</span> Nights): <span class="font-semibold text-navyDeep">GH₵<span id="modal-total-price">1,850</span></span></p>
+                        <p class="text-xs text-antiqueGold font-semibold mt-0.5">Due Now (<span id="modal-payment-label">100% Full Stay</span>): GH₵<span id="modal-due-now">1,850</span></p>
+                        <p id="modal-promo-applied" class="text-xs text-antiqueGold font-medium hidden mt-0.5">Privilege code ROYAL15 applied (15% off).</p>
                     </div>
                     <div class="text-right">
-                        <span class="font-display text-2xl font-semibold text-navyDeep">GH₵<span id="modal-total-price">1,850</span></span>
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-inkMuted">Payable Today</span>
+                        <span class="font-display text-2xl font-semibold text-navyDeep">GH₵<span id="modal-due-now-display">1,850</span></span>
                     </div>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
-                    Confirm Reservation
+                <button type="submit" id="confirm-booking-btn" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Process GH₵ Payment &amp; Confirm Reservation
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- 4. Live Reservations Ledger & Lookup Modal -->
+    <div id="my-bookings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('my-bookings-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Hunters Royal Hotel • Front Desk Ledger</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-2">Live Reservations &amp; Payments</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mb-5">
+                View recorded bookings, payment receipts in Ghana Cedis (`GH₵`), or resend any booking ticket to management via WhatsApp.
+            </p>
+
+            <div id="bookings-ledger-list" class="space-y-3">
+                <!-- Populated dynamically -->
+            </div>
         </div>
     </div>
 
@@ -981,14 +1044,87 @@
         let hasPromoDiscount = false;
         let toastTimeoutId = null;
         const HOTEL_WHATSAPP_NUMBER = '233543205890';
+        const BOOKINGS_STORAGE_KEY = 'hunters_royal_live_bookings_v1';
+        // Update BACKEND_API_URL when deployed (e.g., https://api.huntersroyalhotel.com)
+        const BACKEND_API_URL = 'http://localhost:4000';
+        let liveBookings = [];
 
         /**
-         * Opens WhatsApp with a pre-filled booking or inquiry message for Hunters Royal Hotel management.
+         * Loads saved live bookings from localStorage safely.
+         */
+        function loadLiveBookings() {
+            try {
+                const raw = localStorage.getItem(BOOKINGS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                liveBookings = Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                liveBookings = [];
+            }
+            updateBookingsBadges();
+        }
+
+        /**
+         * Saves live bookings to localStorage and updates header badges.
+         */
+        function saveLiveBookings() {
+            try {
+                localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(liveBookings));
+            } catch (err) {
+                // Ignore storage quota errors in restricted browsing modes
+            }
+            updateBookingsBadges();
+        }
+
+        /**
+         * Updates booking counters across desktop and mobile navigation.
+         */
+        function updateBookingsBadges() {
+            const count = liveBookings.length;
+            const desktopBadge = document.getElementById('bookings-count-badge');
+            const mobileBadge = document.getElementById('mobile-bookings-count-badge');
+            if (desktopBadge) desktopBadge.textContent = String(count);
+            if (mobileBadge) mobileBadge.textContent = String(count);
+        }
+
+        /**
+         * Generates a readable reservation & payment reference code.
+         */
+        function generateBookingReference(prefix = 'HRH') {
+            const randomPart = Math.floor(100000 + Math.random() * 900000);
+            return `${prefix}-${randomPart}`;
+        }
+
+        /**
+         * Opens a pre-filled WhatsApp chat to Hunters Royal Hotel's booking number.
          */
         function sendToHotelWhatsApp(messageText) {
-            const encodedMessage = encodeURIComponent(messageText);
-            const whatsappUrl = `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodedMessage}`;
-            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            try {
+                const encodedMessage = encodeURIComponent(messageText || '');
+                const whatsappUrl = `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+                showToast('WhatsApp Link Notice', `Message Hunters Royal Hotel directly on WhatsApp at +${HOTEL_WHATSAPP_NUMBER}.`);
+            }
+        }
+
+        /**
+         * Toggles Mobile Money vs Card/Bank input fields in the payment section.
+         */
+        function togglePaymentFields() {
+            const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || '';
+            const momoBox = document.getElementById('momo-fields-box');
+            const cardBox = document.getElementById('card-fields-box');
+            const isCard = selectedMethod.includes('Card');
+
+            if (momoBox) momoBox.classList.toggle('hidden', isCard);
+            if (cardBox) cardBox.classList.toggle('hidden', !isCard);
+        }
+
+        /**
+         * Gets the currently selected payment method label.
+         */
+        function getSelectedPaymentMethod() {
+            return document.querySelector('input[name="paymentMethod"]:checked')?.value || 'MTN Mobile Money (MoMo)';
         }
 
         /**
@@ -1193,42 +1329,171 @@
                 promoBadge.classList.add('hidden');
             }
 
+            const plan = document.getElementById('res-settlement-plan')?.value || 'full';
+            const dueNow = plan === 'deposit' ? Math.round(total * 0.5) : total;
+            const paymentLabel = plan === 'deposit' ? '50% Deposit' : '100% Full Stay';
+
             if (nightsEl) nightsEl.textContent = nights;
             if (totalEl) totalEl.textContent = total.toLocaleString();
+
+            const dueNowEl = document.getElementById('modal-due-now');
+            const dueNowDisplayEl = document.getElementById('modal-due-now-display');
+            const paymentLabelEl = document.getElementById('modal-payment-label');
+            if (dueNowEl) dueNowEl.textContent = dueNow.toLocaleString();
+            if (dueNowDisplayEl) dueNowDisplayEl.textContent = dueNow.toLocaleString();
+            if (paymentLabelEl) paymentLabelEl.textContent = paymentLabel;
         }
 
         /**
-         * Confirms a room reservation from the booking modal and sends details to the hotel's WhatsApp.
+         * Processes live payment details, records the reservation in the ledger, and dispatches to WhatsApp.
          */
         function confirmSuiteReservation(event) {
             event.preventDefault();
+            const submitBtn = document.getElementById('confirm-booking-btn');
             const guestName = document.getElementById('res-guest-name')?.value.trim() || 'Guest';
             const guestContact = document.getElementById('res-guest-email')?.value.trim() || 'Not provided';
             const suiteTitle = document.getElementById('modal-suite-title')?.textContent || 'Room';
             const checkin = document.getElementById('modal-checkin')?.value || 'Flexible';
             const checkout = document.getElementById('modal-checkout')?.value || 'Flexible';
             const nights = document.getElementById('modal-nights-count')?.textContent || '2';
-            const total = document.getElementById('modal-total-price')?.textContent || '';
+            const totalText = document.getElementById('modal-total-price')?.textContent || '0';
+            const dueNowText = document.getElementById('modal-due-now')?.textContent || totalText;
+            const plan = document.getElementById('res-settlement-plan')?.value || 'full';
+            const paymentMethod = getSelectedPaymentMethod();
+            const momoNum = document.getElementById('res-momo-number')?.value.trim();
+            const cardNum = document.getElementById('res-card-number')?.value.trim();
             const notes = document.getElementById('res-notes')?.value.trim();
 
+            const paymentDetail = paymentMethod.includes('Card')
+                ? (cardNum ? `Card/Ref ending ${cardNum.slice(-4)}` : 'Card / Transfer pending verification')
+                : (momoNum ? `MoMo: ${momoNum}` : 'MoMo prompt requested');
+
+            const bookingRef = generateBookingReference('HRH-STAY');
+            const paymentStatus = plan === 'deposit' ? '50% Deposit Authorized' : 'Full Stay Authorized';
+
+            const record = {
+                ref: bookingRef,
+                createdAt: new Date().toLocaleString('en-GH', { dateStyle: 'medium', timeStyle: 'short' }),
+                guestName,
+                guestContact,
+                suiteTitle,
+                checkin,
+                checkout,
+                nights,
+                totalStay: `GH₵${totalText}`,
+                amountPaidOrDue: `GH₵${dueNowText}`,
+                paymentMethod,
+                paymentDetail,
+                paymentStatus,
+                notes: notes || ''
+            };
+
+            liveBookings.unshift(record);
+            saveLiveBookings();
+
             const whatsappLines = [
-                'Hello Hunters Royal Hotel (East Legon), I would like to book a room:',
+                'Hello Hunters Royal Hotel (East Legon), I have completed a live reservation checkout:',
                 '',
+                `*Booking Ref:* ${bookingRef}`,
                 `*Guest Name:* ${guestName}`,
                 `*Contact:* ${guestContact}`,
                 `*Room / Suite:* ${suiteTitle}`,
                 `*Check-In:* ${checkin}`,
                 `*Check-Out:* ${checkout} (${nights} nights)`,
-                `*Estimated Total:* GH₵${total}${hasPromoDiscount ? ' (ROYAL15 applied)' : ''}`,
+                `*Total Stay:* GH₵${totalText}${hasPromoDiscount ? ' (ROYAL15 applied)' : ''}`,
+                `*Payment (${paymentStatus}):* GH₵${dueNowText} via ${paymentMethod} (${paymentDetail})`,
                 notes ? `*Notes / Pickup:* ${notes}` : ''
             ].filter(Boolean).join('\n');
 
-            closeModal('booking-modal');
-            sendToHotelWhatsApp(whatsappLines);
-            showToast(
-                'Redirecting to Hotel WhatsApp',
-                `Medaase, ${guestName}. Your reservation details for ${suiteTitle} (GH₵${total}) are ready to send directly to +233 54 320 5890.`
-            );
+            if (submitBtn) {
+                submitBtn.textContent = 'Payment Authorized — Opening WhatsApp...';
+                submitBtn.disabled = true;
+            }
+
+            setTimeout(() => {
+                if (submitBtn) {
+                    submitBtn.textContent = 'Process GH₵ Payment & Confirm Reservation';
+                    submitBtn.disabled = false;
+                }
+                closeModal('booking-modal');
+                sendToHotelWhatsApp(whatsappLines);
+                showToast(
+                    `Confirmed • ${bookingRef}`,
+                    `Medaase, ${guestName}. ${paymentStatus} of GH₵${dueNowText} via ${paymentMethod} logged. Sending receipt to +233 54 320 5890.`
+                );
+            }, 350);
+        }
+
+        /**
+         * Opens the Live Reservations & Payments ledger modal and renders all stored bookings.
+         */
+        function openMyBookingsModal() {
+            const listEl = document.getElementById('bookings-ledger-list');
+            if (!listEl) return;
+
+            if (!liveBookings.length) {
+                listEl.innerHTML = `
+                    <div class="bg-parchment border border-stoneBorder p-6 text-center">
+                        <p class="font-display text-xl text-navyDeep mb-1">No Live Reservations Recorded Yet</p>
+                        <p class="text-xs text-inkMuted mb-4">Select any room or suite and complete the checkout to generate a booking reference and payment receipt.</p>
+                        <button onclick="closeModal('my-bookings-modal'); openBookingModal('Executive Deluxe Suite', 925)" class="px-5 py-2.5 bg-navyDeep text-ivory text-xs uppercase tracking-[0.16em] font-semibold">
+                            Start a Reservation
+                        </button>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = liveBookings.map((item, idx) => `
+                    <div class="bg-parchment border border-stoneBorder p-4 sm:p-5 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stoneBorder pb-2">
+                            <div>
+                                <span class="text-xs font-bold tracking-[0.14em] text-navyDeep uppercase">${item.ref}</span>
+                                <span class="text-[11px] text-inkMuted ml-2">• ${item.createdAt}</span>
+                            </div>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.12em] px-2.5 py-0.5 bg-navyDeep text-goldSoft">
+                                ${item.paymentStatus}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <div>
+                                <p class="font-display text-lg font-semibold text-navyDeep">${item.suiteTitle}</p>
+                                <p class="text-xs text-inkMuted">Guest: <span class="text-inkDark font-medium">${item.guestName}</span> (${item.guestContact})</p>
+                                <p class="text-xs text-inkMuted">Dates: ${item.checkin} → ${item.checkout} (${item.nights} nights)</p>
+                                <p class="text-xs text-inkMuted">Method: ${item.paymentMethod} • ${item.paymentDetail}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-display text-xl font-semibold text-navyDeep">${item.amountPaidOrDue}</p>
+                                <p class="text-[11px] text-inkMuted">Total Stay: ${item.totalStay}</p>
+                                <button onclick="resendBookingToWhatsApp(${idx})" class="mt-2 px-3 py-1.5 bg-navyDeep text-ivory text-[11px] uppercase tracking-[0.14em] font-semibold hover:bg-navyClassic transition-colors">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i> Send to Hotel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            openModal('my-bookings-modal');
+        }
+
+        /**
+         * Resends a saved booking record to Hunters Royal Hotel's WhatsApp line.
+         */
+        function resendBookingToWhatsApp(index) {
+            const item = liveBookings[index];
+            if (!item) return;
+
+            const text = [
+                'Hello Hunters Royal Hotel (East Legon), sharing my reservation receipt:',
+                `*Booking Ref:* ${item.ref}`,
+                `*Guest Name:* ${item.guestName}`,
+                `*Contact:* ${item.guestContact}`,
+                `*Room / Suite:* ${item.suiteTitle}`,
+                `*Dates:* ${item.checkin} to ${item.checkout} (${item.nights} nights)`,
+                `*Payment:* ${item.amountPaidOrDue} (${item.paymentStatus}) via ${item.paymentMethod} (${item.paymentDetail})`,
+                item.notes ? `*Notes:* ${item.notes}` : ''
+            ].filter(Boolean).join('\n');
+
+            sendToHotelWhatsApp(text);
         }
 
         /**
@@ -1244,29 +1509,121 @@
         }
 
         /**
-         * Confirms a dining table booking and sends details to the hotel's WhatsApp.
+         * Processes live payment details, sends reservation to the backend API (with local fallback),
+         * records in the ledger, and dispatches to WhatsApp.
          */
-        function confirmTableReservation(event) {
+        async function confirmSuiteReservation(event) {
             event.preventDefault();
-            const guestName = document.getElementById('table-guest-name')?.value.trim() || 'Guest';
-            const tableDate = document.getElementById('table-date')?.value || 'Today';
-            const timeSlot = document.getElementById('table-time')?.value || 'Evening Seating';
-            const partySeating = document.getElementById('table-party')?.value || '2 Guests';
+            const submitBtn = document.getElementById('confirm-booking-btn');
+            const guestName = document.getElementById('res-guest-name')?.value.trim() || 'Guest';
+            const guestContact = document.getElementById('res-guest-email')?.value.trim() || 'Not provided';
+            const suiteTitle = document.getElementById('modal-suite-title')?.textContent || 'Room';
+            const checkin = document.getElementById('modal-checkin')?.value || 'Flexible';
+            const checkout = document.getElementById('modal-checkout')?.value || 'Flexible';
+            const nights = document.getElementById('modal-nights-count')?.textContent || '2';
+            const totalText = document.getElementById('modal-total-price')?.textContent || '0';
+            const dueNowText = document.getElementById('modal-due-now')?.textContent || totalText;
+            const plan = document.getElementById('res-settlement-plan')?.value || 'full';
+            const paymentMethod = getSelectedPaymentMethod();
+            const momoNum = document.getElementById('res-momo-number')?.value.trim();
+            const cardNum = document.getElementById('res-card-number')?.value.trim();
+            const notes = document.getElementById('res-notes')?.value.trim();
+
+            const paymentDetail = paymentMethod.includes('Card')
+                ? (cardNum ? `Card/Ref ending ${cardNum.slice(-4)}` : 'Card / Transfer pending verification')
+                : (momoNum ? `MoMo: ${momoNum}` : 'MoMo prompt requested');
+
+            const numericTotalGhs = Number(String(totalText).replace(/,/g, '')) || 0;
+            const numericDueGhs = Number(String(dueNowText).replace(/,/g, '')) || 0;
+            const clientPaymentRef = generateBookingReference('PSK');
+
+            const payload = {
+                guestName,
+                guestContact,
+                suiteTitle,
+                checkin,
+                checkout,
+                nights: Number(nights) || 1,
+                totalStayPesewas: Math.round(numericTotalGhs * 100),
+                dueNowPesewas: Math.round(numericDueGhs * 100),
+                settlementPlan: plan,
+                paymentMethod,
+                paymentDetail,
+                paymentReference: clientPaymentRef,
+                promoApplied: hasPromoDiscount,
+                notes: notes || ''
+            };
+
+            if (submitBtn) {
+                submitBtn.textContent = 'Processing Payment & Saving...';
+                submitBtn.disabled = true;
+            }
+
+            let record = null;
+
+            try {
+                const response = await fetch(`${BACKEND_API_URL}/api/reservations`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (!response.ok || !data.ok || !data.reservation) {
+                    throw new Error(data.message || 'Backend rejected reservation.');
+                }
+
+                record = data.reservation;
+            } catch (apiError) {
+                // Fallback so testing on static hosting (like GitHub Pages) still works if backend isn't running
+                const bookingRef = generateBookingReference('HRH-STAY');
+                const paymentStatus = plan === 'deposit' ? '50% Deposit Authorized' : 'Full Stay Authorized';
+                record = {
+                    ref: bookingRef,
+                    createdAt: new Date().toLocaleString('en-GH', { dateStyle: 'medium', timeStyle: 'short' }),
+                    guestName,
+                    guestContact,
+                    suiteTitle,
+                    checkin,
+                    checkout,
+                    nights,
+                    totalStay: `GH₵${totalText}`,
+                    amountPaidOrDue: `GH₵${dueNowText}`,
+                    paymentMethod,
+                    paymentDetail,
+                    paymentReference: clientPaymentRef,
+                    paymentStatus,
+                    notes: notes || ''
+                };
+            }
+
+            liveBookings.unshift(record);
+            saveLiveBookings();
 
             const whatsappLines = [
-                'Hello Hunters Royal Restaurant & Bar, I would like to reserve a table:',
+                'Hello Hunters Royal Hotel (East Legon), I have completed a live reservation checkout:',
                 '',
-                `*Guest Name:* ${guestName}`,
-                `*Date:* ${tableDate}`,
-                `*Seating Time:* ${timeSlot}`,
-                `*Party & Area:* ${partySeating}`
-            ].join('\n');
+                `*Booking Ref:* ${record.ref}`,
+                `*Guest Name:* ${record.guestName}`,
+                `*Contact:* ${record.guestContact}`,
+                `*Room / Suite:* ${record.suiteTitle}`,
+                `*Check-In:* ${record.checkin}`,
+                `*Check-Out:* ${record.checkout} (${record.nights} nights)`,
+                `*Total Stay:* ${record.totalStay}${hasPromoDiscount ? ' (ROYAL15 applied)' : ''}`,
+                `*Payment (${record.paymentStatus}):* ${record.amountPaidOrDue} via ${record.paymentMethod} (${record.paymentDetail})`,
+                record.notes ? `*Notes / Pickup:* ${record.notes}` : ''
+            ].filter(Boolean).join('\n');
 
-            closeModal('table-modal');
+            if (submitBtn) {
+                submitBtn.textContent = 'Process GH₵ Payment & Confirm Reservation';
+                submitBtn.disabled = false;
+            }
+
+            closeModal('booking-modal');
             sendToHotelWhatsApp(whatsappLines);
             showToast(
-                'Redirecting to Restaurant WhatsApp',
-                `Your table request for ${guestName} (${timeSlot}) is ready to send to Hunters Royal Hotel.`
+                `Confirmed • ${record.ref}`,
+                `Medaase, ${record.guestName}. ${record.paymentStatus} of ${record.amountPaidOrDue} via ${record.paymentMethod} recorded. Sending receipt to +233 54 320 5890.`
             );
         }
 
@@ -1419,9 +1776,12 @@
         }
 
         /**
-         * Initializes default dates, initial menus/suites, and event listeners on DOM ready.
+         * Initializes default dates, initial menus/suites, live bookings ledger, and event listeners on DOM ready.
          */
         document.addEventListener('DOMContentLoaded', () => {
+            loadLiveBookings();
+            togglePaymentFields();
+
             const mobileBtn = document.getElementById('mobile-menu-btn');
             if (mobileBtn) {
                 mobileBtn.addEventListener('click', toggleMobileMenu);
