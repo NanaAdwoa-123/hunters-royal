@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunters Royal Hotel | East Legon, Accra — Ghana</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Classic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDeep: '#0B1628',
+                        navyClassic: '#10213A',
+                        navyElevated: '#162A48',
+                        ivory: '#FAF8F5',
+                        parchment: '#F2EFE9',
+                        stoneBorder: '#D8D1C5',
+                        mutedGold: '#B89B5E',
+                        antiqueGold: '#9E8247',
+                        goldSoft: '#D5BE8B',
+                        inkDark: '#121B29',
+                        inkMuted: '#5C6675',
+                        inkLightMuted: '#B8C2D1',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Classic Heritage Styles -->
+    <style>
+        /* Classic Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1628;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #243A59;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B89B5E;
+        }
+
+        /* Dignified Image Zoom on Hover */
+        .heritage-img-wrap {
+            overflow: hidden;
+        }
+        .heritage-img-wrap img {
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .heritage-img-wrap img {
+            transform: scale(1.035);
+        }
+
+        /* Subtle Fade In */
+        .dignified-fade {
+            animation: dignifiedFade 0.4s ease-out forwards;
+        }
+        @keyframes dignifiedFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Calendar Icon Styling on Dark Surface */
+        .navy-date::-webkit-calendar-picker-indicator {
+            filter: invert(0.84) sepia(0.22) saturate(1.4) hue-rotate(5deg);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-inkDark font-sans antialiased selection:bg-navyDeep selection:text-ivory overflow-x-hidden">
+
+    <!-- ==================== 1. CLASSIC HEADER NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-navyDeep/95 backdrop-blur-sm border-b border-mutedGold/30 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+
+                <!-- Brand Crest & Wordmark -->
+                <a href="#" class="flex items-center space-x-3.5 group">
+                    <div class="w-10 h-10 border border-mutedGold/70 flex items-center justify-center bg-navyClassic text-mutedGold group-hover:border-goldSoft transition-colors">
+                        <i class="fa-solid fa-crown text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="block font-display text-lg sm:text-xl tracking-[0.12em] text-ivory font-semibold uppercase">Hunters Royal</span>
+                        <span class="block text-[10px] tracking-[0.26em] text-goldSoft uppercase mt-0.5">East Legon • Accra, Ghana</span>
+                    </div>
+                </a>
+
+                <!-- Primary Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-xs tracking-[0.18em] uppercase font-medium">
+                    <a href="#suites" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Rooms &amp; Suites</a>
+                    <a href="#dining" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Restaurant</a>
+                    <a href="#wellness" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Pool &amp; Gym</a>
+                    <a href="#experiences" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Accra Guide</a>
+                    <a href="#contact" class="text-ivory/85 hover:text-goldSoft transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Reserve CTA & Mobile Trigger -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openBookingModal('Executive Deluxe Suite', 925)" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase border border-mutedGold hover:bg-goldSoft transition-colors">
+                        Reserve Stay
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 border border-mutedGold/40 text-goldSoft hover:bg-navyClassic transition-colors">
+                        <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navyDeep border-t border-mutedGold/25 px-6 py-6 space-y-3">
+            <a href="#suites" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Rooms &amp; Suites</a>
+            <a href="#dining" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Restaurant &amp; Bar</a>
+            <a href="#wellness" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">Pool, Gym &amp; Garden</a>
+            <a href="#experiences" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5 border-b border-ivory/10">East Legon &amp; Events</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-ivory/90 hover:text-goldSoft py-2.5">Contact &amp; FAQ</a>
+            <button onclick="closeMobileMenu(); openBookingModal('Executive Deluxe Suite', 925)" class="w-full py-3 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase mt-3">
+                Reserve Your Stay
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO EXTERIOR & AVAILABILITY BAR ==================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-24 lg:pt-28 bg-navyDeep text-ivory">
+        <!-- Dusk / Twilight Architectural Hotel Exterior -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2070&q=85"
+                alt="Evening illuminated exterior of Hunters Royal Hotel in East Legon, Accra"
+                class="w-full h-full object-cover object-center"
+                onerror="this.src='https://placehold.co/1920x1080/0B1628/D5BE8B?text=Hunters+Royal+Hotel+East+Legon+Accra'"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-navyDeep/80 via-navyDeep/60 to-navyDeep/95"></div>
+        </div>
+
+        <!-- Editorial Hero Copy -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-12 lg:py-16">
+            <div class="max-w-3xl border-l border-mutedGold/70 pl-6 sm:pl-9">
+                <p class="text-xs tracking-[0.28em] uppercase text-goldSoft font-medium mb-4">
+                    Ogbojo – East Legon • Accra, Ghana
+                </p>
+
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.15rem] font-normal text-ivory leading-[1.1] tracking-tight mb-6">
+                    Feel Royal in the Heart of <span class="italic font-serif text-goldSoft">East Legon</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-ivory/85 font-normal leading-relaxed max-w-2xl mb-8">
+                    Nestled on Hunters Royal Street in Ogbojo–East Legon, Hunters Royal Hotel offers warm Ghanaian hospitality, serene garden grounds, a swimming pool, fitness centre, and African &amp; Continental dining just minutes from Kotoka International Airport and the University of Ghana.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#suites" class="px-7 py-3.5 bg-mutedGold text-navyDeep font-semibold text-xs tracking-[0.18em] uppercase hover:bg-goldSoft transition-colors">
+                        Explore Rooms &amp; Suites
+                    </a>
+                    <a href="tel:+233543205890" class="px-7 py-3.5 border border-ivory/40 bg-navyDeep/60 text-ivory hover:border-goldSoft hover:text-goldSoft font-medium text-xs tracking-[0.18em] uppercase transition-colors">
+                        <i class="fa-solid fa-phone mr-2 text-goldSoft"></i> +233 54 320 5890
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Availability & Privilege Code Bar -->
+        <div class="relative z-10 bg-navyClassic/95 border-t border-mutedGold/35">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <form id="hero-booking-form" onsubmit="handleAvailabilityCheck(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+
+                    <!-- Check-In -->
+                    <div>
+                        <label for="checkin-date" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Check-In (From 2:00 PM)
+                        </label>
+                        <input type="date" id="checkin-date" required class="navy-date w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                    </div>
+
+                    <!-- Check-Out -->
+                    <div>
+                        <label for="checkout-date" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Check-Out (11:00 AM)
+                        </label>
+                        <input type="date" id="checkout-date" required class="navy-date w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                    </div>
+
+                    <!-- Guests -->
+                    <div>
+                        <label for="guest-count" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Guests
+                        </label>
+                        <select id="guest-count" class="w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-goldSoft transition-colors">
+                            <option value="1 Adult">1 Adult</option>
+                            <option value="2 Adults" selected>2 Adults</option>
+                            <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
+                            <option value="2 Adults, 2 Children">2 Adults, 2 Children</option>
+                            <option value="Family / Group Stay">Family / Group Stay</option>
+                        </select>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div>
+                        <label for="promo-code" class="block text-[11px] uppercase tracking-[0.2em] text-goldSoft font-medium mb-1.5">
+                            Privilege Code
+                        </label>
+                        <input type="text" id="promo-code" placeholder="ROYAL15" class="w-full bg-navyDeep border border-mutedGold/35 px-3.5 py-2.5 text-sm text-ivory placeholder-inkLightMuted/60 focus:outline-none focus:border-goldSoft transition-colors uppercase">
+                    </div>
+
+                    <!-- Submit -->
+                    <div>
+                        <button type="submit" class="w-full py-3 px-5 bg-mutedGold text-navyDeep font-semibold text-xs uppercase tracking-[0.18em] hover:bg-goldSoft transition-colors flex items-center justify-center space-x-2">
+                            <span>Check Availability</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ROOMS & SUITES COLLECTION ==================== -->
+    <section id="suites" class="py-24 lg:py-28 bg-ivory text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading & Category Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-8 mb-12 border-b border-stoneBorder gap-6">
+                <div>
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Accommodations • Complimentary Breakfast &amp; Wi-Fi</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-normal text-navyDeep">Rooms &amp; Royal Suites</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="suite-filter-tabs">
+                    <button onclick="filterSuites('all', this)" class="suite-tab active px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold bg-navyDeep text-ivory border border-navyDeep transition-colors">
+                        All Rooms
+                    </button>
+                    <button onclick="filterSuites('standard', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Standard &amp; Classic
+                    </button>
+                    <button onclick="filterSuites('executive', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Executive Suites
+                    </button>
+                    <button onclick="filterSuites('apartment', this)" class="suite-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-parchment text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                        Balcony &amp; Family
+                    </button>
+                </div>
+            </div>
+
+            <!-- Suites Grid -->
+            <div id="suites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FINE DINING & MENUS ==================== -->
+    <section id="dining" class="py-24 lg:py-28 bg-parchment text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left: Restaurant & Lounge Setting -->
+                <div class="lg:col-span-6">
+                    <div class="border border-stoneBorder bg-ivory p-3 sm:p-4 group">
+                        <div class="heritage-img-wrap aspect-[4/3] relative">
+                            <img
+                                src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1400&q=85"
+                                alt="Hunters Royal Hotel restaurant dining setting in East Legon, Accra"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x675/10213A/D5BE8B?text=Hunters+Royal+Restaurant+%26+Lounge'"
+                            >
+                        </div>
+                        <div class="pt-4 pb-2 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stoneBorder mt-4">
+                            <div>
+                                <p class="font-display text-lg font-semibold text-navyDeep">Hunters Royal Restaurant &amp; Bar</p>
+                                <p class="font-serif italic text-sm text-inkMuted">Authentic Ghanaian Specialties, Continental Classics &amp; Coffee Shop</p>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-[0.18em] text-antiqueGold font-semibold">
+                                Indoor &amp; Garden Seating
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Menu Tabs & Table Reservation -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">African &amp; Continental Cuisine</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-4">Restaurant, Coffee Shop &amp; Bar</h2>
+                    <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-8">
+                        Enjoy freshly prepared Ghanaian favorites, British and Continental dishes, vegetarian options, and evening cocktails indoors or in our open-air garden seating area.
+                    </p>
+
+                    <!-- Menu Tabs -->
+                    <div class="flex flex-wrap gap-2 border-b border-stoneBorder pb-4 mb-6">
+                        <button onclick="switchDiningMenu('breakfast', this)" class="dining-tab active px-4 py-2 text-xs uppercase tracking-[0.16em] font-semibold bg-navyDeep text-ivory border border-navyDeep transition-colors">
+                            Breakfast &amp; Café
+                        </button>
+                        <button onclick="switchDiningMenu('tasting', this)" class="dining-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                            Ghanaian &amp; Grill
+                        </button>
+                        <button onclick="switchDiningMenu('cocktails', this)" class="dining-tab px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium bg-ivory text-inkDark border border-stoneBorder hover:border-antiqueGold transition-colors">
+                            Bar &amp; Refreshments
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Menu List -->
+                    <div id="dining-menu-container" class="space-y-4 mb-8 min-h-[250px]">
+                        <!-- Populated via JavaScript -->
+                    </div>
+
+                    <!-- Table Reservation CTA -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-stoneBorder">
+                        <button onclick="openTableModal()" class="px-7 py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] border border-navyDeep hover:bg-navyClassic transition-colors">
+                            Reserve a Table
+                        </button>
+                        <span class="text-xs text-inkMuted">
+                            <i class="fa-regular fa-clock text-antiqueGold mr-1.5"></i> Daily: 06:30 AM – 11:00 PM
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. POOL, FITNESS CENTRE & EAST LEGON EXPERIENCES ==================== -->
+    <section id="wellness" class="py-24 lg:py-28 bg-navyDeep text-ivory border-b border-mutedGold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Heading -->
+            <div class="max-w-3xl mb-14">
+                <p class="text-xs tracking-[0.25em] uppercase text-goldSoft font-semibold mb-2">Leisure, Fitness &amp; Grounds</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-normal text-ivory mb-4">Swimming Pool, Fitness Room &amp; Private Garden</h2>
+                <p class="text-sm sm:text-base text-inkLightMuted leading-relaxed">
+                    Whether visiting Accra for business or leisure, unwind beside our outdoor swimming pool, keep your routine in the on-site fitness centre, or host memorable celebrations on our private event grounds.
+                </p>
+            </div>
+
+            <!-- Pool & Fitness Feature Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Outdoor Swimming Pool -->
+                <article class="bg-navyClassic border border-mutedGold/30 group flex flex-col justify-between">
+                    <div>
+                        <div class="heritage-img-wrap aspect-[16/10] relative border-b border-mutedGold/25">
+                            <img
+                                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85"
+                                alt="Outdoor swimming pool and garden courtyard at Hunters Royal Hotel Accra"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x560/10213A/D5BE8B?text=Hunters+Royal+Swimming+Pool'"
+                            >
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-goldSoft font-medium mb-2">Courtyard Pool &amp; Bar Service</p>
+                            <h3 class="font-display text-2xl font-normal text-ivory mb-3">Outdoor Swimming Pool &amp; Sun Deck</h3>
+                            <p class="text-sm text-inkLightMuted leading-relaxed">
+                                Relax in our tranquil courtyard pool framed by lush greenery, with comfortable loungers, chilled drinks from the poolside bar, and peaceful garden picnic spots.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 py-4 border-t border-mutedGold/20 flex items-center justify-between">
+                        <span class="text-xs text-inkLightMuted">06:30 AM – 09:00 PM • Complimentary for Guests</span>
+                        <button onclick="openExperienceModal('Poolside Lounger & Refreshments', 'Reserved poolside lounger and chilled beverage service at Hunters Royal Hotel, East Legon.')" class="text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Reserve Lounger →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Fitness Centre & Beauty Services -->
+                <article class="bg-navyClassic border border-mutedGold/30 group flex flex-col justify-between">
+                    <div>
+                        <div class="heritage-img-wrap aspect-[16/10] relative border-b border-mutedGold/25">
+                            <img
+                                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
+                                alt="Modern air-conditioned fitness centre at Hunters Royal Hotel Accra"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/900x560/10213A/D5BE8B?text=On-Site+Fitness+Centre'"
+                            >
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <p class="text-[11px] uppercase tracking-[0.22em] text-goldSoft font-medium mb-2">Wellness &amp; Grooming</p>
+                            <h3 class="font-display text-2xl font-normal text-ivory mb-3">On-Site Fitness Centre &amp; Beauty Services</h3>
+                            <p class="text-sm text-inkLightMuted leading-relaxed">
+                                Stay energized in our air-conditioned fitness room equipped for cardio and strength workouts, or book on-site beauty and grooming care before your meetings or events.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-8 py-4 border-t border-mutedGold/20 flex items-center justify-between">
+                        <span class="text-xs text-inkLightMuted">06:00 AM – 10:00 PM</span>
+                        <button onclick="openExperienceModal('Fitness & Beauty Appointment', 'Schedule a personal gym session or on-site beauty service during your stay at Hunters Royal Hotel.')" class="text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Book Session →
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Airport Transfers, Event Grounds & Local Landmarks -->
+            <div id="experiences" class="pt-4">
+                <div class="flex items-center justify-between pb-6 mb-8 border-b border-mutedGold/25">
+                    <h3 class="font-display text-2xl sm:text-3xl font-normal text-ivory">Guest Services &amp; East Legon Access</h3>
+                    <span class="hidden sm:inline text-xs uppercase tracking-[0.2em] text-goldSoft">24-Hour Front Desk &amp; Security</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-plane-arrival text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Kotoka Airport Transfer</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                Located just 11 km from Kotoka International Airport (ACC), with reliable hotel airport pickup and drop-off plus free secure on-site parking.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Kotoka International Airport (ACC) Transfer', 'Share your flight number and arrival time for private pickup from Kotoka International Airport to Hunters Royal Hotel.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Arrange Pickup →
+                        </button>
+                    </div>
+
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-champagne-glasses text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Weddings, Naming &amp; Events</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                Spacious private garden and outdoor grounds tailored for weddings, naming ceremonies, corporate retreats, and private receptions in East Legon.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Private Event & Grounds Inquiry', 'Inquire about hosting weddings, naming ceremonies, corporate meetings, or private celebrations on our garden grounds.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Inquire Event Grounds →
+                        </button>
+                    </div>
+
+                    <div class="bg-navyClassic border border-mutedGold/25 p-6 sm:p-7 flex flex-col justify-between hover:border-mutedGold/60 transition-colors">
+                        <div>
+                            <i class="fa-solid fa-compass text-goldSoft text-base mb-4"></i>
+                            <h4 class="font-display text-xl text-ivory mb-2">Accra &amp; Legon Excursions</h4>
+                            <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed mb-6">
+                                Minutes from the University of Ghana, Legon Botanical Gardens, Accra Mall, Nubuke Foundation, and Wild Gecko Handicrafts.
+                            </p>
+                        </div>
+                        <button onclick="openExperienceModal('Accra & East Legon Local Tour', 'Guided half-day or full-day visit to Legon Botanical Gardens, Nubuke Foundation, Accra Mall, and coastal Accra.')" class="text-left text-xs uppercase tracking-[0.18em] font-semibold text-goldSoft hover:text-ivory transition-colors">
+                            Request Driver &amp; Guide →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. GUEST TESTIMONIALS & FAQ ACCORDION ==================== -->
+    <section class="py-24 lg:py-28 bg-ivory text-inkDark border-b border-stoneBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Testimonial Slider (6 Cols) -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Guest Reviews • 4.4 ★ Rated</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-8">Reflections From Guests</h2>
+
+                    <div class="bg-parchment border border-stoneBorder p-8 sm:p-10 min-h-[290px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex text-antiqueGold text-xs mb-5 space-x-1">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <blockquote id="testimonial-quote" class="font-serif italic text-xl sm:text-2xl text-navyDeep leading-relaxed mb-6 dignified-fade">
+                                "Spotlessly clean rooms, warm and attentive East Legon hospitality, and a peaceful garden pool just a short drive from Kotoka Airport."
+                            </blockquote>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-stoneBorder">
+                            <div>
+                                <p id="testimonial-author" class="font-semibold text-sm text-navyDeep">Kwame Mensah-Bonsu</p>
+                                <p id="testimonial-meta" class="text-xs text-inkMuted">Executive Deluxe Suite • Accra</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="prevTestimonial()" aria-label="Previous Testimonial" class="w-10 h-10 border border-stoneBorder bg-ivory text-navyDeep hover:border-antiqueGold transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button onclick="nextTestimonial()" aria-label="Next Testimonial" class="w-10 h-10 border border-stoneBorder bg-ivory text-navyDeep hover:border-antiqueGold transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion (6 Cols) -->
+                <div class="lg:col-span-6">
+                    <p class="text-xs tracking-[0.25em] uppercase text-antiqueGold font-semibold mb-2">Essential Details</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-normal text-navyDeep mb-8">Frequently Asked Questions</h2>
+
+                    <div class="divide-y divide-stoneBorder border-t border-b border-stoneBorder" id="faq-accordion">
+                        <!-- FAQ 1 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>What are check-in and check-out times at Hunters Royal Hotel?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Standard check-in begins at 2:00 PM (with 24-hour front desk reception for late flights) and check-out is at 11:00 AM.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>Where is the hotel located and how far is Kotoka Airport?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                We are located on Hunters Royal Street (9 Addis Ababa / Ogbojo Street), East Legon, Accra (Digital Address: GM-024-6322)—approximately 11 km from Kotoka International Airport and 5 km from Legon Botanical Gardens.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>Are breakfast, Wi-Fi, parking, and pool access included?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                Yes. Overnight guests enjoy complimentary daily breakfast, high-speed Wi-Fi across all rooms, free on-site parking with 24/7 security, and full access to the swimming pool and fitness centre.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div>
+                            <button onclick="toggleFaq(this)" class="w-full py-4 text-left flex items-center justify-between text-sm sm:text-base font-medium text-navyDeep hover:text-antiqueGold transition-colors">
+                                <span>How can I book directly via phone, WhatsApp, or social media?</span>
+                                <i class="fa-solid fa-plus text-antiqueGold text-xs ml-4"></i>
+                            </button>
+                            <div class="faq-content hidden pb-4 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                                You can reserve directly on this page, call or WhatsApp our reservations line on +233 54 320 5890 / +233 30 298 6059, or message @huntersroyalgh on Instagram, Facebook, and TikTok.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER & NEWSLETTER ==================== -->
+    <footer id="contact" class="bg-navyDeep text-ivory pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-mutedGold/25">
+
+                <!-- Address & Contact -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-9 h-9 border border-mutedGold/60 flex items-center justify-center bg-navyClassic text-goldSoft">
+                            <i class="fa-solid fa-crown text-xs"></i>
+                        </div>
+                        <span class="font-display text-lg tracking-[0.14em] uppercase font-semibold">Hunters Royal</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-inkLightMuted leading-relaxed">
+                        Hunters Royal Street, Ogbojo – East Legon<br>
+                        Accra, Ghana (GPS: GM-024-6322)
+                    </p>
+                    <div class="pt-1 space-y-1.5 text-xs text-ivory/90">
+                        <p><i class="fa-brands fa-whatsapp text-goldSoft mr-2"></i> +233 54 320 5890 (Bookings)</p>
+                        <p><i class="fa-solid fa-phone text-goldSoft mr-2"></i> +233 30 298 6059 (Front Desk)</p>
+                        <p><i class="fa-solid fa-at text-goldSoft mr-2"></i> @huntersroyalgh</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Hotel</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-inkLightMuted">
+                        <li><a href="#suites" class="hover:text-ivory transition-colors">Rooms &amp; Suites</a></li>
+                        <li><a href="#dining" class="hover:text-ivory transition-colors">Restaurant &amp; Bar</a></li>
+                        <li><a href="#wellness" class="hover:text-ivory transition-colors">Pool &amp; Fitness Centre</a></li>
+                        <li><a href="#experiences" class="hover:text-ivory transition-colors">Airport Transfers &amp; Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Reservations -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Reservations</h4>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-inkLightMuted">
+                        <li><button onclick="openBookingModal('Executive Deluxe Suite', 925)" class="hover:text-ivory transition-colors">Book a Room or Suite</button></li>
+                        <li><button onclick="openTableModal()" class="hover:text-ivory transition-colors">Reserve Restaurant Table</button></li>
+                        <li><a href="#faq-accordion" class="hover:text-ivory transition-colors">Check-In &amp; Location Info</a></li>
+                        <li><a href="https://www.huntersroyalhotel.com" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">huntersroyalhotel.com</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup & Social Channels -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.22em] text-goldSoft font-semibold mb-4">Stay Connected (@huntersroyalgh)</h4>
+                    <p class="text-xs text-inkLightMuted leading-relaxed mb-4">
+                        Subscribe for seasonal room rates in East Legon, weekend grill nights, and event packages.
+                    </p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+                        <input type="email" id="newsletter-email" required placeholder="Email address" class="w-full bg-navyClassic border border-mutedGold/35 px-3.5 py-2.5 text-xs text-ivory placeholder-inkLightMuted/60 focus:outline-none focus:border-goldSoft">
+                        <button type="submit" class="w-full py-2.5 bg-mutedGold text-navyDeep font-semibold text-xs uppercase tracking-[0.18em] hover:bg-goldSoft transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkLightMuted">
+                <p>© 2026 Hunters Royal Hotel • Ogbojo, East Legon, Accra, Ghana. All Rights Reserved.</p>
+                <div class="flex items-center space-x-5 text-sm">
+                    <a href="https://www.instagram.com/huntersroyalgh" target="_blank" rel="noopener" aria-label="Instagram @huntersroyalgh" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/huntersroyalgh" target="_blank" rel="noopener" aria-label="Facebook @huntersroyalgh" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@huntersroyalgh" target="_blank" rel="noopener" aria-label="TikTok @huntersroyalgh" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/233543205890" target="_blank" rel="noopener" aria-label="WhatsApp +233 54 320 5890" class="hover:text-goldSoft transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS & TOAST NOTIFICATION ==================== -->
+
+    <!-- 1. Suite Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('booking-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Hunters Royal Hotel • East Legon</p>
+            <h3 id="modal-suite-title" class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-2">Executive Deluxe Suite</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mb-6">
+                Includes complimentary breakfast, high-speed Wi-Fi, free secure parking, and swimming pool &amp; gym access.
+            </p>
+
+            <form onsubmit="confirmSuiteReservation(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Full Name</label>
+                        <input type="text" id="res-guest-name" required placeholder="e.g. Ama Osei-Bonsu" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Phone / Email</label>
+                        <input type="text" id="res-guest-email" required placeholder="+233 54 000 0000 or email" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Check-In</label>
+                        <input type="date" id="modal-checkin" required onchange="recalculateTotal()" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Check-Out</label>
+                        <input type="date" id="modal-checkout" required onchange="recalculateTotal()" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Nightly Rate</label>
+                        <div class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-navyDeep font-semibold">
+                            GH₵<span id="modal-nightly-rate">925</span> / night
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Arrival Time or Kotoka Airport Pickup Notes (Optional)</label>
+                    <input type="text" id="res-notes" placeholder="Flight number, arrival time, extra bed request..." class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+
+                <div class="bg-parchment border border-stoneBorder p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-inkMuted">Estimated Stay (<span id="modal-nights-count">2</span> Nights)</p>
+                        <p id="modal-promo-applied" class="text-xs text-antiqueGold font-medium hidden">Privilege code ROYAL15 applied (15% off).</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-display text-2xl font-semibold text-navyDeep">GH₵<span id="modal-total-price">1,850</span></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Dining Table Reservation Modal -->
+    <div id="table-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-lg w-full p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('table-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">Hunters Royal Restaurant &amp; Bar</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal text-navyDeep mb-4">Reserve a Dining Table</h3>
+
+            <form onsubmit="confirmTableReservation(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Guest Name</label>
+                    <input type="text" id="table-guest-name" required placeholder="Your full name" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Date</label>
+                        <input type="date" id="table-date" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Seating Time</label>
+                        <select id="table-time" class="w-full bg-parchment border border-stoneBorder px-3 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                            <option>07:30 PM (Evening Dining)</option>
+                            <option>08:30 PM (Evening Dining)</option>
+                            <option>01:00 PM (Lunch Service)</option>
+                            <option>08:30 AM (Breakfast)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Party &amp; Seating Preference</label>
+                    <select id="table-party" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                        <option>2 Guests — Garden Courtyard Terrace</option>
+                        <option>2 Guests — Indoor Dining Room</option>
+                        <option>4 Guests — Poolside Lounge Table</option>
+                        <option>6+ Guests — Private Group Table</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Confirm Table Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Concierge Request Modal -->
+    <div id="experience-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/80 backdrop-blur-xs">
+        <div class="bg-ivory text-inkDark border border-stoneBorder max-w-lg w-full p-6 sm:p-8 relative dignified-fade">
+            <button onclick="closeModal('experience-modal')" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 border border-stoneBorder bg-parchment text-inkDark hover:border-navyDeep flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-antiqueGold font-semibold mb-1">24-Hour Front Desk • East Legon</p>
+            <h3 id="exp-modal-title" class="font-display text-2xl font-normal text-navyDeep mb-2">Experience Title</h3>
+            <p id="exp-modal-desc" class="text-xs sm:text-sm text-inkMuted mb-5">Experience details</p>
+
+            <form onsubmit="confirmExperienceRequest(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Guest Name &amp; Phone</label>
+                    <input type="text" id="exp-guest-name" required placeholder="e.g. Kofi Boateng / +233 24 000 0000" class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-navyDeep font-semibold mb-1">Preferred Date</label>
+                    <input type="date" id="exp-date" required class="w-full bg-parchment border border-stoneBorder px-3.5 py-2.5 text-sm text-inkDark focus:outline-none focus:border-navyDeep">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-navyDeep text-ivory font-semibold text-xs uppercase tracking-[0.18em] hover:bg-navyClassic transition-colors">
+                    Submit Front Desk Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="luxury-toast" class="fixed bottom-6 right-6 z-50 hidden max-w-md bg-navyDeep text-ivory border border-mutedGold p-5 dignified-fade">
+        <div class="flex items-start space-x-3.5">
+            <div class="w-8 h-8 border border-mutedGold/70 flex items-center justify-center text-goldSoft shrink-0 mt-0.5">
+                <i class="fa-solid fa-check text-xs"></i>
+            </div>
+            <div class="flex-1">
+                <h4 id="toast-title" class="font-display text-base font-semibold text-ivory">Confirmation</h4>
+                <p id="toast-message" class="text-xs text-inkLightMuted mt-1 leading-relaxed">Your request has been noted.</p>
+            </div>
+            <button onclick="hideToast()" aria-label="Dismiss Notification" class="text-inkLightMuted hover:text-ivory">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /**
+         * Hunters Royal Hotel (East Legon, Accra) Rooms & Suites Dataset
+         * Reflects their actual room categories and realistic Ghana Cedi (GH₵) rates.
+         */
+        const suitesData = [
+            {
+                id: 'standard-room',
+                category: 'standard',
+                badge: 'Standard Room',
+                name: 'Standard Double Room',
+                size: '30 m² / 323 sq ft',
+                view: 'Garden & Courtyard',
+                guests: 'Up to 2 Adults',
+                rate: 680,
+                image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Clean air-conditioned Standard Double Room with crisp white linens and warm wood accents',
+                description: 'Comfortable, air-conditioned room with crisp white bedding, en-suite bathroom, flat-screen TV, work desk, and complimentary daily breakfast.',
+                amenities: ['Air Conditioning', 'Free Breakfast', 'Free Wi-Fi', 'En-Suite Bath']
+            },
+            {
+                id: 'classic-pool-view',
+                category: 'standard',
+                badge: 'Classic Room',
+                name: 'Classic Pool-View Room',
+                size: '34 m² / 365 sq ft',
+                view: 'Swimming Pool Outlook',
+                guests: 'Up to 2 Adults',
+                rate: 790,
+                image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious Classic Pool-View Room with king bed, crisp linens, and courtyard outlook',
+                description: 'Bright guest room overlooking our tranquil courtyard swimming pool, equipped with climate control, tea/coffee facilities, and daily housekeeping.',
+                amenities: ['Pool View', 'Free Breakfast', 'Coffee & Tea', '24h Room Service']
+            },
+            {
+                id: 'executive-deluxe',
+                category: 'executive',
+                badge: 'Executive Suite',
+                name: 'Executive Deluxe Suite',
+                size: '45 m² / 485 sq ft',
+                view: 'Garden & East Legon',
+                guests: 'Up to 2 Adults, 1 Child',
+                rate: 925,
+                image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious Executive Deluxe Suite bedroom with king bed, warm wood joinery, and seating area',
+                description: 'Signature Hunters Royal suite featuring a plush king bed, private lounge seating, kitchenette convenience, work desk, and full pool & gym privileges.',
+                amenities: ['King Bed', 'Lounge Area', 'Kitchenette', 'Pool & Gym Access']
+            },
+            {
+                id: 'royal-executive',
+                category: 'executive',
+                badge: 'Royal Suite',
+                name: 'Royal Sovereign Suite',
+                size: '54 m² / 580 sq ft',
+                view: 'Private Garden',
+                guests: 'Up to 3 Guests',
+                rate: 1180,
+                image: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Refined Royal Sovereign Suite bedroom with king bed, crisp linens, and tailored armchair',
+                description: 'Generous corner suite crafted for extended business or diplomatic stays in East Legon, offering separate sitting space, soaking tub, and priority airport pickup.',
+                amenities: ['King Bed', 'Separate Salon', 'Free Breakfast', 'Complimentary Parking']
+            },
+            {
+                id: 'classic-balcony-apt',
+                category: 'apartment',
+                badge: 'Balcony Suite',
+                name: 'Classic Balcony City-View Suite',
+                size: '58 m² / 625 sq ft',
+                view: 'Private Balcony • East Legon',
+                guests: 'Up to 3 Guests',
+                rate: 1050,
+                image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Spacious Classic Balcony Suite with king bed, crisp linens, and natural daylight',
+                description: 'Airy suite opening onto a private balcony with East Legon skyline views, kitchenette, dining nook, and high-speed Wi-Fi.',
+                amenities: ['Private Balcony', 'Kitchenette', 'City View', 'Free Breakfast']
+            },
+            {
+                id: 'family-residence',
+                category: 'apartment',
+                badge: 'Family Suite',
+                name: 'Royal Family Garden Suite',
+                size: '75 m² / 807 sq ft',
+                view: 'Private Garden & Pool',
+                guests: 'Up to 4–6 Guests',
+                rate: 1550,
+                image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+                alt: 'Expansive Royal Family Garden Suite with king bed, warm wood trim, and living space',
+                description: 'Ideal for families and wedding guests, featuring spacious sleeping quarters, family living area, kitchenette, and easy ground-level access to the pool and gardens.',
+                amenities: ['Family Layout', 'Kitchenette', 'Garden Access', '24/7 Security']
+            }
+        ];
+
+        /**
+         * Hunters Royal Hotel Restaurant & Bar Dataset (Ghanaian, Continental & Refreshments)
+         */
+        const diningMenus = {
+            breakfast: [
+                {
+                    name: 'Royal Full English & Ghanaian Breakfast',
+                    price: 'Included / GH₵140',
+                    desc: 'Farm eggs cooked to order, grilled sausages, baked beans, toasted bread, seasonal tropical fruit platter, and fresh coffee or tea.',
+                    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Poached eggs and toasted brioche breakfast plate'
+                },
+                {
+                    name: 'Smoked Salmon & Toasted Rye',
+                    price: 'GH₵185',
+                    desc: 'Sliced smoked salmon served with toasted dark rye bread, capers, lemon wedges, and fresh garden herbs.',
+                    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Smoked salmon plated with toasted bread and fresh garnishes'
+                },
+                {
+                    name: 'Coffee Shop Pastries & Estate Brew',
+                    price: 'GH₵95',
+                    desc: 'Warm butter croissants and morning pastries paired with freshly brewed Ghanaian coffee, espresso, or herbal infusions.',
+                    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Freshly baked croissants and morning pastries'
+                }
+            ],
+            tasting: [
+                {
+                    name: 'East Legon Jollof & Chargrilled Guinea Fowl',
+                    price: 'GH₵210',
+                    desc: 'Smoky Ghanaian party jollof rice served with spice-rubbed chargrilled guinea fowl, fried sweet plantain (kelewele), and fresh pepper shito.',
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Chargrilled meat platter served with savory accompaniments'
+                },
+                {
+                    name: 'Grilled Volta Tilapia & Banku',
+                    price: 'GH₵230',
+                    desc: 'Whole fresh Volta Lake tilapia marinated in ginger, garlic, and herbs, flame-grilled and served with soft banku and spicy tomato-onion relish.',
+                    image: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Freshly seared seafood dish plated with herbs'
+                },
+                {
+                    name: 'Seasonal Tropical Fruit & Cream Tart',
+                    price: 'GH₵120',
+                    desc: 'Crisp pastry tart layered with vanilla cream and topped with fresh berries and sweet local pineapple.',
+                    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Pastry tart topped with fresh berries and cream'
+                }
+            ],
+            cocktails: [
+                {
+                    name: 'Hunters Royal Spiced Old Fashioned',
+                    price: 'GH₵135',
+                    desc: 'Aged whiskey stirred with aromatic bitters and honey syrup, served over clear ice with expressed orange peel.',
+                    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Classic whiskey cocktail in a rocks glass with citrus peel'
+                },
+                {
+                    name: 'Accra Sunset Hibiscus & Citrus Cooler',
+                    price: 'GH₵110',
+                    desc: 'Chilled botanical gin shaken with hibiscus (sobolo) reduction, fresh lime juice, and ginger.',
+                    image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Chilled ruby citrus cocktail in a glass with garnish'
+                },
+                {
+                    name: 'Chilled Sparkling Wine & Fresh Juices',
+                    price: 'GH₵150',
+                    desc: 'Crisp sparkling wine or freshly pressed Ghanaian pineapple, watermelon, and ginger juices served poolside.',
+                    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+                    alt: 'Sparkling aperitif served in stemmed glassware'
+                }
+            ]
+        };
+
+        /**
+         * Guest Testimonials Dataset (Reflecting East Legon / Accra stays)
+         */
+        const testimonialsData = [
+            {
+                quote: '"Spotlessly clean rooms, warm and attentive East Legon hospitality, and a peaceful garden pool just a short drive from Kotoka Airport."',
+                author: 'Kwame Mensah-Bonsu',
+                meta: 'Executive Deluxe Suite • Accra'
+            },
+            {
+                quote: '"Conveniently close to the University of Ghana and Accra Mall, yet wonderfully quiet inside the courtyard. The staff went above and beyond."',
+                author: 'Dr. Abena Ofori-Atta',
+                meta: 'Royal Sovereign Suite • Kumasi'
+            },
+            {
+                quote: '"Great value in East Legon—reliable air-conditioning, fast Wi-Fi for remote work, hearty breakfast, and smooth airport pickup."',
+                author: 'David & Sarah Boateng',
+                meta: 'Classic Balcony City-View Suite • London'
+            }
+        ];
+
+        let currentTestimonialIndex = 0;
+        let currentNightlyRate = 925;
+        let hasPromoDiscount = false;
+        let toastTimeoutId = null;
+        const HOTEL_WHATSAPP_NUMBER = '233543205890';
+
+        /**
+         * Opens WhatsApp with a pre-filled booking or inquiry message for Hunters Royal Hotel management.
+         */
+        function sendToHotelWhatsApp(messageText) {
+            const encodedMessage = encodeURIComponent(messageText);
+            const whatsappUrl = `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Renders room & suite cards into #suites-grid filtered by category.
+         */
+        function renderSuites(category = 'all') {
+            const grid = document.getElementById('suites-grid');
+            if (!grid) return;
+
+            const filtered = category === 'all'
+                ? suitesData
+                : suitesData.filter((suite) => suite.category === category);
+
+            grid.innerHTML = filtered.map((suite) => {
+                const amenitiesHtml = suite.amenities
+                    .map((item) => `<span class="text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 bg-parchment border border-stoneBorder text-inkDark">${item}</span>`)
+                    .join('');
+
+                return `
+                    <article class="bg-ivory border border-stoneBorder flex flex-col justify-between group dignified-fade">
+                        <div>
+                            <div class="heritage-img-wrap aspect-[4/3] relative border-b border-stoneBorder">
+                                <img
+                                    src="${suite.image}"
+                                    alt="${suite.alt}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x600/10213A/D5BE8B?text=${encodeURIComponent(suite.name)}'"
+                                >
+                                <span class="absolute top-3 left-3 bg-navyDeep/95 text-goldSoft border border-mutedGold/50 text-[10px] uppercase tracking-[0.2em] px-3 py-1 font-semibold">
+                                    ${suite.badge}
+                                </span>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-baseline justify-between gap-3 mb-2">
+                                    <h3 class="font-display text-2xl font-normal text-navyDeep">${suite.name}</h3>
+                                    <span class="font-display text-xl font-semibold text-navyDeep shrink-0">GH₵${suite.rate.toLocaleString()}<span class="font-sans text-xs font-normal text-inkMuted">/night</span></span>
+                                </div>
+
+                                <p class="text-xs uppercase tracking-[0.14em] text-antiqueGold font-medium mb-3">
+                                    ${suite.size} • ${suite.view} • ${suite.guests}
+                                </p>
+
+                                <p class="text-sm text-inkMuted leading-relaxed mb-4">
+                                    ${suite.description}
+                                </p>
+
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${amenitiesHtml}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 bg-parchment border-t border-stoneBorder flex items-center justify-between">
+                            <span class="text-xs text-inkMuted">Breakfast &amp; Wi-Fi Included</span>
+                            <button onclick="openBookingModal('${suite.name.replace(/'/g, "\\'")}', ${suite.rate})" class="px-4 py-2 bg-navyDeep text-ivory text-xs uppercase tracking-[0.16em] font-semibold hover:bg-navyClassic transition-colors">
+                                Reserve Room
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Filters rooms & suites by category and updates active tab styling.
+         */
+        function filterSuites(category, buttonEl) {
+            document.querySelectorAll('.suite-tab').forEach((tab) => {
+                tab.classList.remove('active', 'bg-navyDeep', 'text-ivory', 'font-semibold', 'border-navyDeep');
+                tab.classList.add('bg-parchment', 'text-inkDark', 'font-medium', 'border-stoneBorder');
+            });
+
+            if (buttonEl) {
+                buttonEl.classList.add('active', 'bg-navyDeep', 'text-ivory', 'font-semibold', 'border-navyDeep');
+                buttonEl.classList.remove('bg-parchment', 'text-inkDark', 'font-medium', 'border-stoneBorder');
+            }
+
+            renderSuites(category);
+        }
+
+        /**
+         * Switches the active restaurant & lounge menu category and renders dishes.
+         */
+        function switchDiningMenu(menuKey, buttonEl) {
+            document.querySelectorAll('.dining-tab').forEach((tab) => {
+                tab.classList.remove('active', 'bg-navyDeep', 'text-ivory', 'font-semibold', 'border-navyDeep');
+                tab.classList.add('bg-ivory', 'text-inkDark', 'font-medium', 'border-stoneBorder');
+            });
+
+            if (buttonEl) {
+                buttonEl.classList.add('active', 'bg-navyDeep', 'text-ivory', 'font-semibold', 'border-navyDeep');
+                buttonEl.classList.remove('bg-ivory', 'text-inkDark', 'font-medium', 'border-stoneBorder');
+            }
+
+            const container = document.getElementById('dining-menu-container');
+            const items = diningMenus[menuKey] || [];
+            if (!container) return;
+
+            container.innerHTML = items.map((dish) => `
+                <div class="flex items-start gap-4 bg-ivory border border-stoneBorder p-3.5 dignified-fade">
+                    <img
+                        src="${dish.image}"
+                        alt="${dish.alt}"
+                        class="w-20 h-20 object-cover border border-stoneBorder shrink-0"
+                        onerror="this.src='https://placehold.co/160x160/10213A/D5BE8B?text=Dish'"
+                    >
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-baseline justify-between gap-2 mb-1">
+                            <h4 class="font-display text-lg font-semibold text-navyDeep">${dish.name}</h4>
+                            <span class="font-display text-base font-semibold text-antiqueGold shrink-0">${dish.price}</span>
+                        </div>
+                        <p class="text-xs text-inkMuted leading-relaxed">${dish.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Handles the hero availability bar check and opens the booking modal with selected dates/promo.
+         */
+        function handleAvailabilityCheck(event) {
+            event.preventDefault();
+            const promoInput = document.getElementById('promo-code');
+            const promoCode = (promoInput?.value || '').trim().toUpperCase();
+            hasPromoDiscount = promoCode === 'ROYAL15';
+
+            openBookingModal('Executive Deluxe Suite', 925);
+
+            if (hasPromoDiscount) {
+                showToast('Privilege Code Applied', 'Code ROYAL15 unlocked 15% savings on your Hunters Royal Hotel stay.');
+            }
+        }
+
+        /**
+         * Generic modal open/close helpers.
+         */
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * Opens the room reservation modal pre-populated with room title, nightly rate, and dates.
+         */
+        function openBookingModal(suiteName, nightlyRate) {
+            currentNightlyRate = Number(nightlyRate) || 925;
+            const titleEl = document.getElementById('modal-suite-title');
+            const rateEl = document.getElementById('modal-nightly-rate');
+            const modalCheckin = document.getElementById('modal-checkin');
+            const modalCheckout = document.getElementById('modal-checkout');
+            const heroCheckin = document.getElementById('checkin-date');
+            const heroCheckout = document.getElementById('checkout-date');
+            const promoInput = document.getElementById('promo-code');
+
+            if (promoInput && promoInput.value.trim().toUpperCase() === 'ROYAL15') {
+                hasPromoDiscount = true;
+            }
+
+            if (titleEl) titleEl.textContent = suiteName;
+            if (rateEl) rateEl.textContent = currentNightlyRate.toLocaleString();
+
+            if (modalCheckin && heroCheckin?.value) modalCheckin.value = heroCheckin.value;
+            if (modalCheckout && heroCheckout?.value) modalCheckout.value = heroCheckout.value;
+
+            recalculateTotal();
+            openModal('booking-modal');
+        }
+
+        /**
+         * Recalculates nights and total stay amount in Ghana Cedis (GH₵).
+         */
+        function recalculateTotal() {
+            const checkinVal = document.getElementById('modal-checkin')?.value;
+            const checkoutVal = document.getElementById('modal-checkout')?.value;
+            const nightsEl = document.getElementById('modal-nights-count');
+            const totalEl = document.getElementById('modal-total-price');
+            const promoBadge = document.getElementById('modal-promo-applied');
+
+            let nights = 2;
+            if (checkinVal && checkoutVal) {
+                const start = new Date(checkinVal);
+                const end = new Date(checkoutVal);
+                const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                nights = diff > 0 ? diff : 1;
+            }
+
+            let total = currentNightlyRate * nights;
+            if (hasPromoDiscount) {
+                total = Math.round(total * 0.85);
+                if (promoBadge) promoBadge.classList.remove('hidden');
+            } else if (promoBadge) {
+                promoBadge.classList.add('hidden');
+            }
+
+            if (nightsEl) nightsEl.textContent = nights;
+            if (totalEl) totalEl.textContent = total.toLocaleString();
+        }
+
+        /**
+         * Confirms a room reservation from the booking modal and sends details to the hotel's WhatsApp.
+         */
+        function confirmSuiteReservation(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('res-guest-name')?.value.trim() || 'Guest';
+            const guestContact = document.getElementById('res-guest-email')?.value.trim() || 'Not provided';
+            const suiteTitle = document.getElementById('modal-suite-title')?.textContent || 'Room';
+            const checkin = document.getElementById('modal-checkin')?.value || 'Flexible';
+            const checkout = document.getElementById('modal-checkout')?.value || 'Flexible';
+            const nights = document.getElementById('modal-nights-count')?.textContent || '2';
+            const total = document.getElementById('modal-total-price')?.textContent || '';
+            const notes = document.getElementById('res-notes')?.value.trim();
+
+            const whatsappLines = [
+                'Hello Hunters Royal Hotel (East Legon), I would like to book a room:',
+                '',
+                `*Guest Name:* ${guestName}`,
+                `*Contact:* ${guestContact}`,
+                `*Room / Suite:* ${suiteTitle}`,
+                `*Check-In:* ${checkin}`,
+                `*Check-Out:* ${checkout} (${nights} nights)`,
+                `*Estimated Total:* GH₵${total}${hasPromoDiscount ? ' (ROYAL15 applied)' : ''}`,
+                notes ? `*Notes / Pickup:* ${notes}` : ''
+            ].filter(Boolean).join('\n');
+
+            closeModal('booking-modal');
+            sendToHotelWhatsApp(whatsappLines);
+            showToast(
+                'Redirecting to Hotel WhatsApp',
+                `Medaase, ${guestName}. Your reservation details for ${suiteTitle} (GH₵${total}) are ready to send directly to +233 54 320 5890.`
+            );
+        }
+
+        /**
+         * Opens the dining table booking modal.
+         */
+        function openTableModal() {
+            const tableDate = document.getElementById('table-date');
+            if (tableDate && !tableDate.value) {
+                const today = new Date();
+                tableDate.value = today.toISOString().split('T')[0];
+            }
+            openModal('table-modal');
+        }
+
+        /**
+         * Confirms a dining table booking and sends details to the hotel's WhatsApp.
+         */
+        function confirmTableReservation(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('table-guest-name')?.value.trim() || 'Guest';
+            const tableDate = document.getElementById('table-date')?.value || 'Today';
+            const timeSlot = document.getElementById('table-time')?.value || 'Evening Seating';
+            const partySeating = document.getElementById('table-party')?.value || '2 Guests';
+
+            const whatsappLines = [
+                'Hello Hunters Royal Restaurant & Bar, I would like to reserve a table:',
+                '',
+                `*Guest Name:* ${guestName}`,
+                `*Date:* ${tableDate}`,
+                `*Seating Time:* ${timeSlot}`,
+                `*Party & Area:* ${partySeating}`
+            ].join('\n');
+
+            closeModal('table-modal');
+            sendToHotelWhatsApp(whatsappLines);
+            showToast(
+                'Redirecting to Restaurant WhatsApp',
+                `Your table request for ${guestName} (${timeSlot}) is ready to send to Hunters Royal Hotel.`
+            );
+        }
+
+        /**
+         * Opens the front desk / concierge request modal.
+         */
+        function openExperienceModal(title, description) {
+            const titleEl = document.getElementById('exp-modal-title');
+            const descEl = document.getElementById('exp-modal-desc');
+            const dateEl = document.getElementById('exp-date');
+
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = description;
+            if (dateEl && !dateEl.value) {
+                dateEl.value = new Date().toISOString().split('T')[0];
+            }
+
+            openModal('experience-modal');
+        }
+
+        /**
+         * Confirms a front desk request and sends details to the hotel's WhatsApp.
+         */
+        function confirmExperienceRequest(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('exp-guest-name')?.value.trim() || 'Guest';
+            const expTitle = document.getElementById('exp-modal-title')?.textContent || 'Service';
+            const preferredDate = document.getElementById('exp-date')?.value || 'Flexible';
+
+            const whatsappLines = [
+                'Hello Hunters Royal Front Desk, I have a guest service inquiry:',
+                '',
+                `*Service:* ${expTitle}`,
+                `*Guest & Phone:* ${guestName}`,
+                `*Preferred Date:* ${preferredDate}`
+            ].join('\n');
+
+            closeModal('experience-modal');
+            sendToHotelWhatsApp(whatsappLines);
+            showToast(
+                'Redirecting to Front Desk WhatsApp',
+                `Your inquiry for ${expTitle} (${guestName}) is ready to send directly to +233 54 320 5890.`
+            );
+        }
+
+        /**
+         * Updates the displayed guest testimonial.
+         */
+        function renderTestimonial() {
+            const item = testimonialsData[currentTestimonialIndex];
+            const quoteEl = document.getElementById('testimonial-quote');
+            const authorEl = document.getElementById('testimonial-author');
+            const metaEl = document.getElementById('testimonial-meta');
+
+            if (quoteEl) {
+                quoteEl.textContent = item.quote;
+                quoteEl.classList.remove('dignified-fade');
+                void quoteEl.offsetWidth;
+                quoteEl.classList.add('dignified-fade');
+            }
+            if (authorEl) authorEl.textContent = item.author;
+            if (metaEl) metaEl.textContent = item.meta;
+        }
+
+        function nextTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonialsData.length;
+            renderTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonialsData.length) % testimonialsData.length;
+            renderTestimonial();
+        }
+
+        /**
+         * Toggles an FAQ accordion item open or closed.
+         */
+        function toggleFaq(buttonEl) {
+            const parent = buttonEl.parentElement;
+            const content = parent?.querySelector('.faq-content');
+            const icon = buttonEl.querySelector('i');
+            if (!content) return;
+
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden', !isHidden);
+            if (icon) {
+                icon.classList.toggle('fa-plus', !isHidden);
+                icon.classList.toggle('fa-minus', isHidden);
+            }
+        }
+
+        /**
+         * Handles newsletter form submission.
+         */
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const email = emailInput?.value.trim() || '';
+            if (emailInput) emailInput.value = '';
+            showToast('Subscription Confirmed', `${email} has been subscribed to updates from Hunters Royal Hotel (@huntersroyalgh).`);
+        }
+
+        /**
+         * Mobile menu helpers.
+         */
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isOpening = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isOpening);
+            if (icon) {
+                icon.classList.toggle('fa-bars', !isOpening);
+                icon.classList.toggle('fa-xmark', isOpening);
+            }
+        }
+
+        /**
+         * Displays a non-blocking notification banner.
+         */
+        function showToast(title, message) {
+            const toast = document.getElementById('luxury-toast');
+            const titleEl = document.getElementById('toast-title');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast) return;
+
+            if (titleEl) titleEl.textContent = title;
+            if (msgEl) msgEl.textContent = message;
+
+            toast.classList.remove('hidden');
+            if (toastTimeoutId) clearTimeout(toastTimeoutId);
+            toastTimeoutId = setTimeout(() => {
+                hideToast();
+            }, 6000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('luxury-toast');
+            if (toast) toast.classList.add('hidden');
+        }
+
+        /**
+         * Initializes default dates, initial menus/suites, and event listeners on DOM ready.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            const checkinInput = document.getElementById('checkin-date');
+            const checkoutInput = document.getElementById('checkout-date');
+            if (checkinInput && checkoutInput) {
+                const now = new Date();
+                const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+                const threeDaysLater = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
+
+                const formatDate = (d) => d.toISOString().split('T')[0];
+                checkinInput.value = formatDate(tomorrow);
+                checkoutInput.value = formatDate(threeDaysLater);
+            }
+
+            renderSuites('all');
+            switchDiningMenu('breakfast', document.querySelector('.dining-tab'));
+            renderTestimonial();
+        });
+    </script>
+</body>
+</html>
